@@ -103,11 +103,6 @@ def sample_content_dir(tmp_path: Path) -> Path:
         "scholar: https://scholar.google.com/citations?user=jane\n---\nAbout body.\n",
         encoding="utf-8",
     )
-    (content_dir / "cv.yaml").write_text(
-        "education: []\nexperience: []\nskills: []\npublications: []\n"
-        "resume_pdf: /static/assets/resume.pdf\n",
-        encoding="utf-8",
-    )
     (content_dir / "projects.yaml").write_text(
         "- title: Sample Project\n  description: A sample.\n  link: https://example.com\n"
         "  tags: [Python]\n",
@@ -129,7 +124,6 @@ def test_site_builder_generates_expected_pages(
     builder.build()
 
     assert (output_dir / "index.html").exists()
-    assert (output_dir / "cv.html").exists()
     assert (output_dir / "projects.html").exists()
     assert (output_dir / "blogs.html").exists()
     assert (output_dir / "blogs" / "hello.html").exists()

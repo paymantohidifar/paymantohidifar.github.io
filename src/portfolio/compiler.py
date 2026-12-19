@@ -179,11 +179,6 @@ def load_about(content_dir: Path) -> Dict[str, Any]:
     return metadata
 
 
-def load_yaml(path: Path) -> Any:
-    """Loads a YAML content file (CV data, etc.)."""
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
 def load_projects(content_dir: Path) -> List[Project]:
     """Loads and validates the project list from content/projects.yaml."""
     raw = (
@@ -232,7 +227,6 @@ class SiteBuilder:
         self._copy_static_assets()
 
         about = load_about(self.content_dir)
-        cv = load_yaml(self.content_dir / "cv.yaml")
         projects = load_projects(self.content_dir)
         posts = load_blog_posts(self.content_dir)
 
@@ -241,7 +235,6 @@ class SiteBuilder:
         self._render(
             "about.html", "index.html", {**base_ctx, "about_html": about["about_html"]}
         )
-        self._render("cv.html", "cv.html", {**base_ctx, "cv": cv})
         self._render(
             "projects.html", "projects.html", {**base_ctx, "projects": projects}
         )
