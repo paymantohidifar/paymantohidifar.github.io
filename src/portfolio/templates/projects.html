@@ -45,7 +45,9 @@
             {% for image in side_images %}
             <figure class="project-section-figure">
               <img src="{{ image.src }}" width="{{ image.width }}" alt="{{ image.caption }}">
+              {% if image.caption %}
               <figcaption>{{ image.caption }}</figcaption>
+              {% endif %}
             </figure>
             {% endfor %}
           </div>
@@ -56,7 +58,9 @@
           {% for image in below_images %}
           <figure class="project-section-figure">
             <img src="{{ image.src }}" width="{{ image.width }}" alt="{{ image.caption }}">
+            {% if image.caption %}
             <figcaption>{{ image.caption }}</figcaption>
+            {% endif %}
           </figure>
           {% endfor %}
         </div>

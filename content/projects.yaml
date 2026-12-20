@@ -1,3 +1,25 @@
+- title: "Containerized De Novo Protein Binder Design Pipeline"
+  tags:
+    - De Novo Protein Design
+    - Deep Learning
+    - Containerization
+  links:
+    - label: GitHub
+      url: https://github.com/paymantohidifar/protein-binder-design-pipeline
+  sections:
+    - heading: ""
+      description: >
+        An end-to-end, cloud-native computational platform for designing protein binders from
+        scratch. This pipeline orchestrates five state-of-the-art deep learning models across
+        isolated, fully containerized GPU environments. Driven through clean Python wrappers, an
+        interactive Jupyter notebook, and (soon) scalable Snakemake workflows, it aims to deliver
+        a reproducible design funnel from target surface analysis to wet-lab-ready lead candidates.
+      images:
+        - src: /static/assets/lead_binder_complex_2.png
+          caption: ""
+          width: 250
+          layout: side
+
 - title: Developing Production ready GPT-2 Text Classifier From Scratch
   tags:
     - GPT-2 Transformer
