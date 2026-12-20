@@ -460,7 +460,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  flex: 1 1 400px;
+  flex: 0 1 auto;
   min-width: 0;
 }
 
